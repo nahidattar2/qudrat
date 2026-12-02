@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تقييم مستوى قدراتي الكمية</title><style>
+@font-face{font-family:Cairo;src:url(fonts-Cairo.ttf) format("truetype");font-weight:200 1000;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Cairo,Tahoma,sans-serif;background:linear-gradient(180deg,#efe6fd,#e2d4fb);color:#2e1660;min-height:100vh;line-height:1.7}
+.w{max-width:820px;margin:0 auto;padding:22px 14px 40px}.hd{text-align:center}.hd h1{font-size:28px;font-weight:900}.hd p{color:#6b5a99;font-weight:700}
+.card{background:#fff;border-radius:20px;padding:18px;margin-top:16px;box-shadow:0 8px 22px rgba(110,70,190,.15)}
+label{font-weight:800;display:block;margin-bottom:6px}input{font:inherit;font-size:20px;width:100%;padding:10px;border:2px solid #d9ccf5;border-radius:14px;text-align:center;letter-spacing:3px;direction:ltr}
+.btn{font:inherit;font-weight:900;font-size:18px;color:#fff;border:0;border-radius:14px;padding:10px 18px;width:100%;margin-top:12px;cursor:pointer;background:linear-gradient(180deg,#a986ee,#5b36b8);text-decoration:none;display:block;text-align:center}
+.btn.s{background:#ece4fb;color:#4a2a9c}.msg{margin-top:10px;font-weight:800;text-align:center}.msg.err{color:#b3261e}.msg.wait{color:#6b5a99}
+#done,#tests,#plans,#viewer{display:none}.tl{display:grid;gap:10px}.tb{font:inherit;font-weight:900;font-size:18px;border:2px solid #d9ccf5;background:#f6f1fe;color:#2e1660;border-radius:14px;padding:10px;cursor:pointer}.tb small{display:block;font-weight:700;color:#6b5a99;font-size:14px}
+.who{text-align:center;font-weight:900;font-size:20px}.who small{display:block;color:#6b5a99;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pl{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pb{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:15px;border-radius:14px;padding:8px 12px;color:#fff}
+.pb.re{background:linear-gradient(180deg,#5aa9ee,#1565c0)}.pb.en{background:linear-gradient(180deg,#a986ee,#5b36b8)}.pb.ok{background:linear-gradient(180deg,#5cc77f,#2e9d57)}.pb .st{margin-inline-start:auto;font-size:13px}
+iframe{width:100%;height:80vh;border:0;border-radius:14px;margin-top:12px}
+@media(max-width:560px){.pl,.two{grid-template-columns:1fr}}
+</style></head><body><div class="w">
+<div class="hd"><h1>📊 تقييم مستوى قدراتي الكمية</h1><p>اختبارات القدرات الكمي الورقية · معلمة الرياضيات: ناهد عطار</p></div>
+<div class="card" id="login"><label for="id">رقم الهوية</label><input id="id" inputmode="numeric" maxlength="10" placeholder="١٠ أرقام" autocomplete="off"><button class="btn" id="go">عرض اختباراتي</button><div class="msg" id="msg"></div></div>
+<div class="card" id="tests"><div class="who" id="who"></div><h2 style="font-size:18px;margin:10px 0 8px">اختاري الاختبار:</h2><div class="tl" id="tl"></div><button class="btn s" id="out">تغيير رقم الهوية</button></div>
+<div class="card" id="done"><div class="who" id="who2"></div><div class="two" style="margin-top:8px"><a class="btn" id="open" target="_blank">📄 فتح التقرير والورقة</a><a class="btn s" id="dl">⬇️ تحميل التقرير</a></div><button class="btn s" id="back">↩ اختبار آخر</button></div>
+<div class="card" id="plans"><h2 style="font-size:18px;margin-bottom:8px">🎯 خططي — يتحول الزر إلى الأخضر بعد تنفيذ الخطة</h2><div class="pl" id="plist"></div></div>
+<div id="viewer"><iframe id="frame"></iframe></div>
+</div><script>
+const TESTS={1:"اختبار القدرات الكمي (١)"};
+const IT=250000,SALT=t=>"nahidattar2|qudrat-1448|t"+t+"|";
+const API="https://script.google.com/macros/s/AKfycbzsP_TgAj852n0P5ocWo8rg08w5xNAkRzfRI90wo2dyhJKs-eWFqNWIQh3fhhBMtgZqwQ/exec",TAB_PLANS="خطط القدرات الكمية";
+const $=id=>document.getElementById(id),AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const toLatin=s=>s.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/\D/g,"");
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+const nrm=s=>String(s||"").replace(/[ًٌٍَُِّْـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim();
+function show(t,c){const m=$("msg");m.className="msg "+c;m.textContent=t}
+let FOUND={},url=null,ME=null,CUR=null,PL=[];
+async function derive(id,t){const enc=new TextEncoder(),base=await crypto.subtle.importKey("raw",enc.encode(id),"PBKDF2",false,["deriveBits"]);
+ const bits=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:enc.encode(SALT(t)),iterations:IT},base,512);return{k:bits.slice(0,32),f:hex(bits.slice(32,44))}}
+async function go(){const id=toLatin($("id").value);if(id.length!==10){show("رقم الهوية يجب أن يكون ١٠ أرقام.","err");return}
+ if(!window.crypto||!crypto.subtle){show("المتصفح لا يدعم فتح التقرير، جرّبي متصفحًا آخر.","err");return}
+ $("go").disabled=true;show("جارٍ البحث عن اختباراتكِ…","wait");FOUND={};
+ try{for(const t of Object.keys(TESTS)){const d=await derive(id,t);const r=await fetch("reports/t"+t+"/"+d.f+".bin",{cache:"no-store"});if(r.ok){FOUND[t]={buf:await r.arrayBuffer(),k:d.k}}}
+  if(!Object.keys(FOUND).length)throw"nf";
+  const first=await dec(Object.keys(FOUND)[0]);$("who").innerHTML=first.meta.name+"<small>أولى "+AR(first.meta.cls)+"</small>";
+  $("tl").innerHTML=Object.keys(TESTS).map(t=>FOUND[t]?'<button class="tb" data-t="'+t+'">'+TESTS[t]+'<small>اضغطي لعرض التقرير والخطط</small></button>':'<button class="tb" disabled style="opacity:.55">'+TESTS[t]+'<small>لا يوجد تقرير</small></button>').join("");
+  $("login").style.display="none";$("tests").style.display="block";
+ }catch(e){show(e==="nf"?"لا يوجد تقرير لهذا الرقم. تأكدي من رقم الهوية، أو راجعي المعلمة.":"تعذّر فتح التقرير، حاولي مرة أخرى.","err")}
+ $("go").disabled=false}
+async function dec(t){const F=FOUND[t],key=await crypto.subtle.importKey("raw",F.k,"AES-GCM",false,["decrypt"]);
+ const plain=new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:F.buf.slice(0,12)},key,F.buf.slice(12)));
+ const ml=new DataView(plain.buffer).getUint32(0);return{meta:JSON.parse(new TextDecoder().decode(plain.slice(4,4+ml))),pdf:plain.slice(4+ml)}}
+function readPlans(bytes){const txt=new TextDecoder("latin1").decode(bytes),seen={},out=[];
+ txt.replace(/\/URI\s*\(((?:\\[\s\S]|[^\\)])*)\)/g,(_,s)=>{const u=s.replace(/\\([0-7]{1,3}|[\s\S])/g,(m,c)=>/^[0-7]+$/.test(c)?String.fromCharCode(parseInt(c,8)):c);
+  const m=u.match(/khitta\.html\?t=(\d+)&s=(\d+)&m=([re])/);if(!m)return;const k=m[2]+m[3];if(seen[k])return;seen[k]=1;out.push({s:+m[2],m:m[3],u})});
+ return out.sort((a,b)=>(a.m>b.m?1:a.m<b.m?-1:0)||a.s-b.s)}
+const SKN={"1":{"1":"النسبة المئوية","2":"الكسور والنسبة والتناسب","3":"المعادلات والتعويض","4":"المساحات والأشكال المظللة","5":"المتوسط الحسابي والتمثيلات البيانية","6":"المقارنات","7":"فيثاغورس والزوايا والتوازي","8":"الاحتمالات والمتتابعات","9":"مسائل العمل المشترك"}};
+function drawPlans(done){if(!PL.length){$("plans").style.display="none";return}
+ $("plist").innerHTML=PL.map(p=>{const ok=done&&done[p.m+p.s],cls=ok?"ok":(p.m==="r"?"re":"en");
+  return '<a class="pb '+cls+'" href="'+p.u+'"><span>'+(ok?"✅":(p.m==="r"?"🩺":"🚀"))+'</span><span>'+(p.m==="r"?"علاجية":"إثرائية")+': '+((SKN[CUR]||{})[p.s]||"المهارة "+p.s)+'</span>'+(ok?'<span class="st">نُفّذت ✓</span>':'')+'</a>'}).join("");$("plans").style.display="block"}
+function jsonp(u){return new Promise((ok,no)=>{const cb="cb"+Math.random().toString(36).slice(2),s=document.createElement("script");const to=setTimeout(()=>{delete window[cb];s.remove();no("t")},15000);
+ window[cb]=d=>{clearTimeout(to);delete window[cb];s.remove();ok(d)};s.onerror=()=>{clearTimeout(to);no("e")};s.src=u+"&callback="+cb+"&_="+Date.now();document.body.appendChild(s)})}
+async function refreshPlans(){if(!ME||!PL.length)return;try{const d=await jsonp(API+"?tab="+encodeURIComponent(TAB_PLANS)),me=nrm(ME),done={};
+ (d.rows||[]).forEach(r=>{if(nrm(r["اسم الطالبة"])!==me||String(r["الاختبار"]).replace(/\D/g,"")!==String(CUR))return;const m=String(r["المهارة"]).match(/م\s*(\d+)/);if(!m)return;
+  const res=String(r["النتيجة"]),ok=(res.includes("أتقن")||res.includes("صحيح")||/نف+ّ?ذ/.test(res))&&!res.includes("لم")&&!res.includes("خاطئ");const t=/إثرا|اثرا/.test(String(r["الخطة"]))?"e":"r";if(ok)done[t+m[1]]=1});drawPlans(done)}catch(e){}}
+addEventListener("pageshow",refreshPlans);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshPlans()});
+$("tl").onclick=async e=>{const b=e.target.closest("[data-t]");if(!b)return;CUR=b.dataset.t;const r=await dec(CUR);
+ if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob([r.pdf],{type:"application/pdf"}));ME=r.meta.name;
+ try{fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({tab:"فتح تقارير القدرات",row:{"الاختبار":CUR,"اسم الطالبة":r.meta.name,"الفصل":r.meta.cls}})})}catch(x){}
+ $("who2").innerHTML=TESTS[CUR]+"<small>"+r.meta.name+" · الدرجة "+AR(r.meta.score)+" من ٢٠</small>";
+ $("open").href=url;$("dl").href=url;$("dl").download=r.meta.name+" - "+TESTS[CUR]+".pdf";PL=readPlans(r.pdf);drawPlans(null);refreshPlans();
+ $("tests").style.display="none";$("done").style.display="block";
+ const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+ if(IOS){$("open").removeAttribute("target");$("open").onclick=x=>{x.preventDefault();location.href=url}}else{$("open").setAttribute("target","_blank");$("open").onclick=null;if(innerWidth>800){$("frame").src=url;$("viewer").style.display="block"}}};
+$("go").onclick=go;$("id").addEventListener("keydown",e=>{if(e.key==="Enter")go()});
+$("back").onclick=()=>{$("done").style.display="none";$("plans").style.display="none";$("viewer").style.display="none";$("tests").style.display="block"};
+$("out").onclick=()=>{$("tests").style.display="none";$("login").style.display="block";$("id").value="";$("msg").className="msg";FOUND={}};
+</script></body></html>
