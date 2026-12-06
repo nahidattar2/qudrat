@@ -41,7 +41,7 @@ h1{text-align:center;font-size:40px;font-weight:900;color:#3a1c74;margin:10px 0 
 table{width:100%;border-collapse:collapse}th{font-size:21px;color:#4a2a9c;padding:10px 8px;border-bottom:2px solid #e3d8f2;text-align:center}th.nmh{text-align:right}
 td{padding:9px 8px;border-bottom:1px solid #f0e9fa;font-size:21px;font-weight:bold}td.no{color:#8a78b8;text-align:center;width:46px}td.nm{white-space:nowrap}
 tr:nth-child(even) td{background:#fbf8ff}.pc{width:32%}.pb{display:flex;align-items:center;gap:10px}.pb .bar{flex:1;margin:0;height:18px}
-.pl{font-size:15px;border-radius:999px;padding:2px 10px;white-space:nowrap;min-width:78px;text-align:center}.l0{background:#ece3f8;color:#6a5a99}.l50{background:#fff1d6;color:#a86a12}.l100{background:#1f8a4c;color:#fff}
+.pl{font-size:15px;border-radius:999px;padding:2px 10px;white-space:nowrap;min-width:78px;text-align:center}.l0{background:#ece3f8;color:#6a5a99}.l50{background:#fff1d6;color:#a86a12}.l100{background:#1f8a4c;color:#fff}.lfull{background:linear-gradient(180deg,#f45bb5,#c81e85);color:#fff;font-weight:800}
 @media(max-width:820px){td,th{font-size:16px}.pl{min-width:56px;font-size:12px}.pb{gap:5px}}
 /* عرض السبورة: كل الأسماء في شاشة واحدة */
 .sub{display:none}
@@ -139,11 +139,11 @@ function build(){
   let h=`<div class="rings">
    <div class="rc rem">${ring(pr,"#8fd3f4","#1565c0",`${AR(rD)} من ${AR(n)}`)}<div style="flex:1"><h2>🩺 الخطة العلاجية</h2><p>نفّذتها ${AR(rD)} من ${AR(n)} طالبة</p><div class="bar"><i style="width:${pr}%"></i></div></div></div>
    <div class="rc enr">${ring(pe,"#b596f2","#4a2a9c",`${AR(eD)} من ${AR(n)}`)}<div style="flex:1"><h2>🚀 الخطة الإثرائية</h2><p>نفّذتها ${AR(eD)} من ${AR(n)} طالبة</p><div class="bar"><i style="width:${pe}%"></i></div></div></div></div>`;
-  const cell=(a,cls,full)=>{const v=full?100:lvl(a);return`<div class="pc ${cls}"${full?' title="درجة كاملة في الاختبار"':""}><div class="bar"><i style="width:${v}%"></i></div><span class="pl l${v}">${full?"نفّذت ✓ 🏅":lbl[v]}</span></div>`};
+  const cell=(a,cls,full)=>{const v=full?100:lvl(a);return`<div class="pc ${cls}"${full?' title="درجة كاملة في الاختبار"':""}>${full?"":`<div class="bar"><i style="width:${v}%"></i></div>`}<span class="pl ${full?"lfull":"l"+v}">${full?"ليس لديها خطة علاجية":lbl[v]}</span></div>`};
   const half=n,cols=[L];
   const head='<div class="it hd"><span>م</span><span>اسم الطالبة</span><span>🩺 العلاجية</span><span>🚀 الإثرائية</span></div>';
   h+=`<div class="tbl">${n?cols.map((cl,k)=>`<div class="col">${head}${cl.map((s,i)=>`<div class="it"><span class="no">${AR(k*half+i+1)}</span><span class="nm">${esc(SHOW[s.n]||s.n)}</span>${cell(s.r,"rem",s.full)}${cell(s.e,"enr")}</div>`).join("")}</div>`).join(""):'<div class="empty">لا توجد أسماء لهذا الفصل بعد</div>'}</div>`;
   document.getElementById("app").innerHTML=h;fit();
-  document.getElementById("note").textContent=(DATA.grades.length?"":"لم تُرصد درجات "+C.t+" بعد — تظهر النتائج هنا بعد التصحيح وتفعيل التقارير. ")+"يكتمل الشريط عندما تجيب الطالبة إجابة صحيحة واحدة على الأقل في الخطة، ويصل إلى النصف إذا بدأتها ولم تجب إجابة صحيحة بعد. الطالبة الحاصلة على الدرجة الكاملة (٢٠ من ٢٠) في الاختبار (🏅) تُحتسب منفّذة للخطة العلاجية. تتحدث النتائج تلقائيًا من جدول المتابعة.";
+  document.getElementById("note").textContent=(DATA.grades.length?"":"لم تُرصد درجات "+C.t+" بعد — تظهر النتائج هنا بعد التصحيح وتفعيل التقارير. ")+"يكتمل الشريط عندما تجيب الطالبة إجابة صحيحة واحدة على الأقل في الخطة، ويصل إلى النصف إذا بدأتها ولم تجب إجابة صحيحة بعد. الطالبة الحاصلة على الدرجة الكاملة (٢٠ من ٢٠) في الاختبار يظهر عندها «ليس لديها خطة علاجية» وتُحتسب ضمن المنفّذات. تتحدث النتائج تلقائيًا من جدول المتابعة.";
 }
 </script></body></html>
