@@ -97,7 +97,8 @@ function jsonp(url){return new Promise((ok,no)=>{const cb="cb"+Math.random().toS
   window[cb]=d=>{clearTimeout(to);delete window[cb];s.remove();ok(d)};s.src=url+(url.includes("?")?"&":"?")+"callback="+cb+"&_="+Date.now();s.onerror=()=>{clearTimeout(to);no("err")};document.body.appendChild(s)})}
 
 const same=(a,b)=>{a=norm(a);b=norm(b);if(!a||!b)return false;if(a===b)return true;const A=a.split(" "),B=b.split(" ");
-  return A[0]===B[0]&&(A.length<2||B.length<2||A[1]===B[1])};
+  const L=(x,y)=>x.length<3||y.length<3||x[x.length-1].replace(/^ال/,"")===y[y.length-1].replace(/^ال/,"");
+  return A[0]===B[0]&&(A.length<2||B.length<2||A[1]===B[1])&&L(A,B)};
 
 async function load(fresh){
   document.getElementById("ttl").textContent="متابعة الخطة العلاجية للقدرات الكمية — "+C.t;
