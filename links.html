@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;700;800&display=swap"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><link rel="manifest" href="manifest-qudrat.webmanifest"><link rel="apple-touch-icon" href="icon-qudrat-180.png"><link rel="icon" href="icon-qudrat-192.png"><meta name="theme-color" content="#0a5a78"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="القدرات الكمية"><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;700;800&display=swap"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>روابط اختبارات القدرات الكمي</title>
 <style>
 :root{--bg:#f6f2fb;--card:#fff;--tx:#241b3a;--mut:#6b6185;--pri:#5b2fb0;--pri2:#efe8fb;--bd:#ddd3ee}
@@ -77,4 +77,13 @@ document.querySelectorAll(".ins").forEach(function(b){b.onclick=function(){
   o.classList.add("big");o.style.display="flex";
   try{var d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen).call(d)}catch(e){}}});
 document.getElementById("ovx").onclick=function(){var o=document.getElementById("ov");o.style.display="none";o.classList.remove("big");try{if(document.fullscreenElement||document.webkitFullscreenElement)(document.exitFullscreen||document.webkitExitFullscreen).call(document)}catch(e){}};
-</script></body></html>
+</script><style>.apptools{position:fixed;top:10px;left:10px;z-index:99999;display:flex;gap:6px;font-family:Cairo,Tahoma,sans-serif}
+.apptools button{width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(0,0,0,.18);font-size:18px;line-height:38px;padding:0;cursor:pointer;color:#0a5a78}
+.apptools button:active{transform:scale(.92)}
+.apptoast{position:fixed;top:56px;left:10px;z-index:99999;background:#0a5a78;color:#fff;font-family:Cairo,Tahoma,sans-serif;font-weight:700;font-size:14px;padding:6px 14px;border-radius:12px;opacity:0;transition:.3s;pointer-events:none}
+.apptoast.on{opacity:1}</style>
+<div class="apptools"><button title="تحديث" aria-label="تحديث" onclick="location.reload()">⟳</button><button title="نسخ الرابط" aria-label="نسخ الرابط" onclick="appCopyLink()">🔗</button></div><div class="apptoast" id="apptoast">تم نسخ الرابط ✓</div>
+<script>function appCopyLink(){var u="https://nahidattar2.github.io/qudrat/links.html",t=document.getElementById('apptoast');function ok(){t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1600)}
+function fb(){var a=document.createElement('textarea');a.value=u;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();a.setSelectionRange(0,99999);try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);ok()}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,fb);else fb()}</script>
+</body></html>
