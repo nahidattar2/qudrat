@@ -1,0 +1,125 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عرض اختبار القدرات الكمي ١ — الهندسة</title>
+<style>
+@font-face{font-family:Cairo;src:url(fonts-Cairo.ttf)}
+:root{--pri:#5b2fb0;--tx:#1f1535;--card:#fff;--ok:#1f9a55;--bg:#f4effc}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);font-family:Cairo,sans-serif;color:var(--tx)}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:800}
+#top{display:flex;align-items:center;justify-content:space-between;padding:10px 26px;background:linear-gradient(135deg,#2e1a5e,#6a3fc4);color:#fff}
+#top h1{margin:0;font-size:clamp(18px,2vw,26px);font-weight:800}
+#cnt{font-size:clamp(20px,2.2vw,30px);font-weight:800;background:rgba(255,255,255,.18);padding:2px 18px;border-radius:30px}
+#dots{display:flex;gap:8px;justify-content:center;padding:10px}
+#dots i{width:16px;height:16px;border-radius:50%;background:#d9cdf3;cursor:pointer}
+#dots i.on{background:var(--pri);transform:scale(1.25)}
+#dots i.seen{background:#a98ae6}
+#main{max-width:1500px;margin:0 auto;padding:4px 30px 130px}
+#tag{align-self:flex-start}
+#qa{font-size:calc(var(--s,1)*clamp(26px,3vw,48px))}
+#tag{display:inline-block;background:#ead9ff;color:#3b1470;font-weight:800;font-size:.5em;padding:2px 16px;border-radius:14px}
+#q{font-size:1em;font-weight:800;line-height:1.55;margin:.2em 0 .3em}
+#f{font-size:.75em}
+#lay.side{display:grid;grid-template-columns:1fr minmax(0,38%);gap:1em;align-items:center}
+#lay.side #f svg{height:auto!important;width:100%!important;max-height:calc(var(--s,1)*52vh)}
+#lay:not(.side) #o{margin-top:.4em}
+#lay:not(.side){display:flex;flex-direction:column}
+#lay:not(.side) #f{order:2}#lay:not(.side) #rc{display:contents}#lay:not(.side) #o{order:3}
+#f svg{height:calc(var(--s,1)*36vh);width:auto!important;max-width:100%!important}
+.note{text-align:center;font-size:.5em;color:#7a6a99;margin:0}
+table.cmp{margin:10px auto;border-collapse:collapse;font-size:1.05em;min-width:70%}
+table.cmp th{background:var(--pri);color:#fff;padding:10px 24px}
+table.cmp td{border:3px solid #cdb2f6;padding:16px 24px;text-align:center;font-weight:800;background:#fff}
+#o{display:grid;grid-template-columns:1fr 1fr;gap:.4em;margin-top:.4em}
+.op{display:flex;align-items:center;gap:18px;background:#fff;border:4px solid #d9cdf3;border-radius:22px;padding:.3em .5em;font-size:.95em;font-weight:800;transition:.3s}
+.op b{flex:none;width:1.6em;height:1.6em;border-radius:50%;background:#ead9ff;color:#3b1470;display:flex;align-items:center;justify-content:center;font-size:.85em}
+.op.ok{border-color:var(--ok);background:#e3f7ea;box-shadow:0 0 0 6px rgba(31,154,85,.25)}
+.op.ok b{background:var(--ok);color:#fff}
+.op.dim{opacity:.35}
+#e{display:none;margin-top:20px;background:#fff;border-right:10px solid var(--ok);border-radius:18px;padding:.35em .6em;font-size:.7em;font-weight:700;line-height:1.7}
+#e.show{display:block}
+#e h3{margin:0 0 4px;color:var(--ok);font-size:1em}
+#bar{position:fixed;bottom:0;left:0;right:0;display:flex;gap:16px;justify-content:center;padding:14px;background:rgba(244,239,252,.95)}
+#bar button{font-family:Cairo;font-size:clamp(20px,2vw,28px);font-weight:800;border:0;border-radius:18px;padding:10px 30px;cursor:pointer;background:#ead9ff;color:#3b1470}
+#bar #show{background:var(--ok);color:#fff}
+#bar #nx{background:var(--pri);color:#fff}
+#bar button:disabled{opacity:.35;cursor:default}
+#fs{position:fixed;top:64px;left:14px;font-size:22px;background:#fff;border:2px solid #cdb2f6;border-radius:12px;cursor:pointer;padding:2px 10px}
+#end{display:none;text-align:center;padding-top:10vh}
+#end h2{font-size:clamp(40px,5vw,80px);color:var(--pri);margin:0}
+#end p{font-size:clamp(24px,2.5vw,36px);font-weight:700}
+</style></head><body>
+<div id="top"><h1>اختبار القدرات الكمي ١ — الهندسة</h1><span id="cnt"></span></div>
+<button id="fs" title="ملء الشاشة">⛶</button>
+<div id="dots"></div>
+<div id="main"><div id="qa" style="--s:1"><div id="lay"><div id="rc"><span id="tag"></span><div id="q"></div><div id="o"></div></div><div id="f"></div></div><div id="e"></div></div>
+<div id="end"><h2>انتهت الأسئلة 🌟</h2><p>أحسنتنّ يا موهوبات! راجعن الأسئلة التي أخطأتنّ فيها.</p></div></div>
+<div id="bar"><button id="pv">→ السابق</button><button id="show">✅ إظهار الإجابة</button><button id="nx">التالي ←</button></div>
+<script>
+function L(s){return '<span class="ltr">'+s+'</span>'}
+var CMPO=['القيمة الأولى أكبر','القيمة الثانية أكبر','القيمتان متساويتان','المعطيات غير كافية'];
+function CMP(a,b){return '<table class="cmp"><tr><th>القيمة الأولى</th><th>القيمة الثانية</th></tr><tr><td>'+a+'</td><td>'+b+'</td></tr></table>'}
+var SV='style="width:100%;max-width:560px;display:block;margin:0 auto 12px;direction:ltr" font-family="Cairo,sans-serif" font-size="22"';
+var NOTE='<p class="note">الرسم ليس على القياس</p>';
+var Q=[
+{tg:"الزوايا",q:'زاويتان متكاملتان، قياس إحداهما ضعف قياس الأخرى. ما قياس الزاوية الصغرى؟',
+ o:[L('45°'),L('60°'),L('90°'),L('120°')],a:1,
+ e:'الزاويتان المتكاملتان مجموعهما '+L('180°')+': '+L('x + 2x = 180')+' ⇐ '+L('x = 60°')+'.'},
+{tg:"الزوايا",q:'في الشكل، مستقيمان متقاطعان. ما قيمة x؟',
+ f:'<svg viewBox="0 0 340 190" '+SV+'><line x1="30" y1="160" x2="310" y2="30" stroke="var(--pri)" stroke-width="3"/><line x1="30" y1="40" x2="310" y2="150" stroke="var(--pri)" stroke-width="3"/>'+
+ '<circle cx="170" cy="95" r="4" fill="var(--tx)"/><text x="155" y="62" fill="var(--tx)" font-weight="700">3x°</text><text x="222" y="102" fill="var(--tx)" font-weight="700">x°</text></svg>'+NOTE,
+ o:[L('30'),L('45'),L('60'),L('90')],a:1,
+ e:'الزاويتان '+L('x°')+' و '+L('3x°')+' متجاورتان على مستقيم واحد، فمجموعهما '+L('180°')+': '+L('4x = 180')+' ⇐ '+L('x = 45')+'.'},
+{tg:"المضلعات",q:'ما مجموع قياسات الزوايا الداخلية للشكل السداسي؟',
+ o:[L('540°'),L('720°'),L('900°'),L('1080°')],a:1,
+ e:'مجموع الزوايا الداخلية لمضلع عدد أضلاعه n يساوي '+L('(n − 2) × 180°')+'، والسداسي '+L('n = 6')+': '+L('4 × 180° = 720°')+'.'},
+{tg:"مقارنة",fx:1,q:'قارني بين:',
+ f:CMP('قياس الزاوية الداخلية للخماسي المنتظم','قياس الزاوية الخارجية للمثلث المتطابق الأضلاع'),
+ o:CMPO,a:1,
+ e:'الزاوية الداخلية للخماسي المنتظم = '+L('540° ÷ 5 = 108°')+'. والزاوية الخارجية للمثلث المتطابق الأضلاع = '+L('180° − 60° = 120°')+'. إذن القيمة الثانية أكبر.'},
+{tg:"المساحة والمحيط",q:'مربع محيطه '+L('36 cm')+'، ما مساحته؟',
+ o:[L('36 cm²'),L('72 cm²'),L('81 cm²'),L('144 cm²')],a:2,
+ e:'طول الضلع = '+L('36 ÷ 4 = 9 cm')+'، والمساحة = '+L('9 × 9 = 81 cm²')+'.'},
+{tg:"المساحة والمحيط",q:'في الشكل، مستطيل أبعاده '+L('10 cm')+' و '+L('6 cm')+'، ورأس المثلث المظلل على الضلع العلوي. ما مساحة الجزء المظلل؟',
+ f:'<svg viewBox="0 0 320 200" '+SV+'><rect x="40" y="25" width="240" height="140" fill="none" stroke="var(--pri)" stroke-width="3"/>'+
+ '<polygon points="40,165 280,165 190,25" fill="#b49af2" fill-opacity=".55" stroke="var(--pri)" stroke-width="2"/>'+
+ '<text x="160" y="190" text-anchor="middle" fill="var(--tx)" font-weight="700">10</text><text x="292" y="100" fill="var(--tx)" font-weight="700">6</text></svg>'+NOTE,
+ o:[L('15 cm²'),L('30 cm²'),L('45 cm²'),L('60 cm²')],a:1,
+ e:'قاعدة المثلث = طول المستطيل '+L('10')+'، وارتفاعه = عرض المستطيل '+L('6')+'. المساحة = '+L('½ × 10 × 6 = 30 cm²')+'، أي نصف مساحة المستطيل دائمًا أينما كان الرأس على الضلع العلوي.'},
+{tg:"مقارنة",fx:1,q:'قارني بين (عدديًا):',
+ f:CMP('مساحة دائرة نصف قطرها '+L('3'),'محيط دائرة قطرها '+L('9')),
+ o:CMPO,a:2,
+ e:'المساحة = '+L('π × 3² = 9π')+'، والمحيط = '+L('π × 9 = 9π')+'. القيمتان متساويتان عدديًا.'},
+{tg:"المساحة والمحيط",q:'في الشكل، مربع طول ضلعه '+L('6')+'، ورُسم ربع دائرة مركزه أحد رؤوس المربع ونصف قطره طول الضلع. ما مساحة الجزء المظلل؟',
+ f:'<svg viewBox="0 0 240 220" '+SV+'><rect x="40" y="20" width="170" height="170" fill="#b49af2" fill-opacity=".55" stroke="var(--pri)" stroke-width="3"/>'+
+ '<path d="M40,190 L40,20 A170,170 0 0 1 210,190 Z" fill="var(--card)" stroke="var(--pri)" stroke-width="2"/>'+
+ '<text x="125" y="212" text-anchor="middle" fill="var(--tx)" font-weight="700">6</text></svg>'+NOTE,
+ o:[L('36 − 9π'),L('36 − 6π'),L('9π'),L('36 − 3π')],a:0,
+ e:'مساحة المربع '+L('6² = 36')+'، ومساحة ربع الدائرة '+L('¼ × π × 6² = 9π')+'. المظلل = '+L('36 − 9π')+'.'},
+{tg:"المساحة والمحيط",q:'إذا زاد طول ضلع مربع بنسبة '+L('50%')+'، فبكم تزيد مساحته؟',
+ o:[L('50%'),L('100%'),L('125%'),L('150%')],a:2,
+ h:'إرشاد: افترضي أن طول الضلع '+L('10')+'.',
+ e:'إذا كان الضلع '+L('10')+' فالمساحة '+L('100')+'. بعد الزيادة يصبح الضلع '+L('15')+' والمساحة '+L('225')+'، فالزيادة '+L('125')+' أي '+L('125%')+'.'},
+{tg:"مقارنة",fx:1,q:'مستطيل مساحته '+L('24 cm²')+'، وأطوال أضلاعه أعداد صحيحة. قارني بين:',
+ f:CMP('محيط المستطيل',L('20 cm')),
+ o:CMPO,a:3,
+ e:'الأبعاد قد تكون '+L('6 × 4')+' فالمحيط '+L('20')+'، أو '+L('8 × 3')+' فالمحيط '+L('22')+'، أو '+L('12 × 2')+' فالمحيط '+L('28')+'. المحيط غير محدد، إذن المعطيات غير كافية.'}
+];
+
+var LET=['أ','ب','ج','د'],i=0,shown=[],N=Q.length;
+var $=function(x){return document.getElementById(x)};
+function dots(){var d=$('dots');d.innerHTML='';for(var k=0;k<N;k++){var e=document.createElement('i');e.className=(k===i?'on':(shown[k]?'seen':''));e.onclick=(function(k){return function(){go(k)}})(k);d.appendChild(e)}}
+function go(k){if(k<0)return;if(k>=N){$('qa').style.display='none';$('end').style.display='block';$('cnt').textContent='✔';$('show').disabled=true;$('nx').disabled=true;i=N;dots();return}
+i=k;$('qa').style.display='';$('end').style.display='none';var q=Q[i];$('cnt').textContent='السؤال '+(i+1)+' من '+N;$('tag').textContent=q.tg;$('q').innerHTML=q.q;$('f').innerHTML=q.f||'';$('lay').className=(q.f&&q.f.indexOf('<svg')>=0)?'side':'';
+$('o').innerHTML=q.o.map(function(t,j){return '<div class="op" data-j="'+j+'"><b>'+LET[j]+'</b><span>'+t+'</span></div>'}).join('');
+$('e').innerHTML='<h3>الإجابة الصحيحة: ('+LET[q.a]+')</h3>'+(q.e||'');$('e').className='';$('show').disabled=false;$('nx').disabled=false;$('pv').disabled=i===0;
+if(shown[i])reveal();dots();fit();window.scrollTo(0,0)}
+function reveal(){if(i>=N)return;shown[i]=1;var q=Q[i];[].forEach.call(document.querySelectorAll('.op'),function(e){e.className='op '+(+e.dataset.j===q.a?'ok':'dim')});$('e').className='show';$('show').disabled=true;dots();fit();setTimeout(function(){var r=$('e').getBoundingClientRect();if(r.bottom>innerHeight-$('bar').offsetHeight)window.scrollBy({top:r.bottom-innerHeight+$('bar').offsetHeight+16,behavior:'smooth'})},50)}
+$('show').onclick=reveal;$('nx').onclick=function(){go(i+1)};$('pv').onclick=function(){go(i-1)};
+$('fs').onclick=function(){if(!document.fullscreenElement)document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();else document.exitFullscreen()};
+document.addEventListener('keydown',function(ev){if(ev.key==='ArrowLeft'||ev.key==='PageDown')go(i+1);else if(ev.key==='ArrowRight'||ev.key==='PageUp')go(i-1);else if(ev.key===' '||ev.key==='Enter'){ev.preventDefault();if(i<N&&!shown[i])reveal();else go(i+1)}});
+function fit(){var qa=$('qa'),av=innerHeight-$('top').offsetHeight-$('dots').offsetHeight-$('bar').offsetHeight-12,v=1;qa.style.setProperty('--s',1);
+var hh=function(){return qa.scrollHeight-($('e').className==='show'?$('e').offsetHeight+20:0)};
+while(hh()>av&&v>0.6){v-=0.04;qa.style.setProperty('--s',v)}}
+addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+go(0);
+</script></body></html>
