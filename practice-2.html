@@ -320,5 +320,12 @@ $("ops").onclick=function(e){
 $("pv").onclick=function(){if(cur>0){cur--;save("run");render()}};
 $("nx").onclick=function(){if(cur<N-1){cur++;save("run");render()}else finish(false)};
 </script>
+<!--back-btn--><style data-back-btn>#stBack{direction:rtl;position:fixed;bottom:14px;right:14px;z-index:99999;display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#5a2ec0,#4a22a3);color:#fff;border:0;border-radius:999px;padding:9px 18px;font:800 15px Cairo,Tahoma,sans-serif;box-shadow:0 6px 18px rgba(74,34,163,.35);cursor:pointer}#stBack:hover{filter:brightness(1.1)}@media print{#stBack{display:none}}</style>
+<button id="stBack" type="button" aria-label="رجوع">→ رجوع</button>
+<script>(function(){var b=document.getElementById('stBack');if(!b)return;var QUIZ=true,HOME='https://nahidattar2.github.io/11/tadreeb.html';
+b.onclick=function(){if(QUIZ&&!confirm('هل تريدين الرجوع؟ إن كان الاختبار مفتوحًا فقد لا تُحفظ إجاباتك.'))return;
+try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
+var same=document.referrer&&document.referrer.indexOf(location.origin)===0;
+if(same&&history.length>1){history.back();setTimeout(function(){location.href=HOME},700)}else{location.href=HOME}};})();</script>
 </body>
 </html>

@@ -158,4 +158,11 @@ start();
 function msg(i,show){var m=document.getElementById("arnm");if(!m){m=document.createElement("div");m.id="arnm";m.style.cssText="color:#c62828;font-weight:700;font-size:.92rem;margin:6px 0 2px";m.textContent="⚠️ اكتبي اسمك باللغة العربية فقط (بدون حروف إنجليزية).";i.insertAdjacentElement("afterend",m)}m.style.display=show?"block":"none"}
 document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#go");var i=document.getElementById("nm");if(!b||!i||i.type==="hidden")return;
 if(bad(i.value)){e.preventDefault();e.stopImmediatePropagation();msg(i,true);i.focus()}else msg(i,false)},true);
-document.addEventListener("input",function(e){if(e.target&&e.target.id==="nm"&&!bad(e.target.value))msg(e.target,false)},true)})();</script></body></html>
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="nm"&&!bad(e.target.value))msg(e.target,false)},true)})();</script><!--back-btn--><style data-back-btn>#stBack{direction:rtl;position:fixed;bottom:14px;right:14px;z-index:99999;display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#5a2ec0,#4a22a3);color:#fff;border:0;border-radius:999px;padding:9px 18px;font:800 15px Cairo,Tahoma,sans-serif;box-shadow:0 6px 18px rgba(74,34,163,.35);cursor:pointer}#stBack:hover{filter:brightness(1.1)}@media print{#stBack{display:none}}</style>
+<button id="stBack" type="button" aria-label="رجوع">→ رجوع</button>
+<script>(function(){var b=document.getElementById('stBack');if(!b)return;var QUIZ=false,HOME='https://nahidattar2.github.io/11/tadreeb.html';
+b.onclick=function(){if(QUIZ&&!confirm('هل تريدين الرجوع؟ إن كان الاختبار مفتوحًا فقد لا تُحفظ إجاباتك.'))return;
+try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
+var same=document.referrer&&document.referrer.indexOf(location.origin)===0;
+if(same&&history.length>1){history.back();setTimeout(function(){location.href=HOME},700)}else{location.href=HOME}};})();</script>
+</body></html>
