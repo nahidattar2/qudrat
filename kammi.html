@@ -26,8 +26,8 @@ var S=[
 ['٢','الكسور والأعداد العشرية','٥٩ سؤالًا','kammi-2-show.html','➗','linear-gradient(135deg,#c2185b,#ef6aa8)'],
 ['٣','المتتابعات والأنماط','٥٥ سؤالًا','kammi-3-show.html','🔁','linear-gradient(135deg,#0f7a6c,#24b39b)'],
 ['٤','الزوايا والتوازي','٦٤ سؤالًا','kammi-4-show.html','📐','linear-gradient(135deg,#d46a00,#f5a524)'],
-['٥','المثلث','قريبًا','','🔺','linear-gradient(135deg,#1e5bb8,#4f8ff0)'],
-['٦','المتوسطات','قريبًا','','📊','linear-gradient(135deg,#6b3a1e,#b06a3b)']];
+['٥','المثلث','٥٧ سؤالًا','kammi-5-show.html','🔺','linear-gradient(135deg,#1e5bb8,#4f8ff0)'],
+['٦','المتوسطات والاحتمالات','٣٥ سؤالًا','kammi-6-show.html','📊','linear-gradient(135deg,#6b3a1e,#b06a3b)']];
 var h='';S.forEach(function(x){var lab='',pos=0;if(x[3]){try{lab=localStorage.getItem('kammi-pos-'+x[3]+'-l')||'';pos=+localStorage.getItem('kammi-pos-'+x[3])||0}catch(e){}}
 h+='<a class="s'+(x[3]?'':' off')+'" href="'+(x[3]||'#')+'" style="background:'+x[5]+'"><span class="i">'+x[4]+'</span><span class="n">القسم '+x[0]+'</span><h2>'+x[1]+'</h2><span class="c">'+x[2]+'</span><span class="r">'+(x[3]?(pos>0&&lab&&lab!=='✔'?'▶ تابعي من: '+lab:'▶ ابدئي العرض'):'⏳ قيد الإعداد')+'</span>'+(pos>0?'<span class="z" onclick="event.preventDefault();location.href=\''+x[3]+'?start\'">من البداية</span>':'')+'</a>'});
 document.getElementById('m').innerHTML=h;
